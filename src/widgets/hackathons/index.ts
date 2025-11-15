@@ -1,0 +1,1 @@
+export { HackathonsWidget } from './ui/HackathonsWidget'; 

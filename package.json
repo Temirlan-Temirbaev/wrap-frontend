@@ -1,0 +1,45 @@
+{
+  "name": "wrap",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "generate-api": "orval"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.67.3",
+    "@telegram-apps/sdk": "^3.5.1",
+    "@telegram-apps/sdk-react": "^3.1.2",
+    "canvas-confetti": "^1.9.3",
+    "date-fns": "^4.1.0",
+    "i18next": "^24.2.3",
+    "lucide-react": "^0.483.0",
+    "next": "15.2.1",
+    "next-i18next": "^15.4.2",
+    "next-intl": "^4.0.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-i18next": "^15.4.1",
+    "react-icons": "^5.5.0",
+    "react-markdown": "^10.1.0",
+    "react-toastify": "^11.0.5",
+    "rehype-raw": "^7.0.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@svgr/webpack": "^8.1.0",
+    "@tailwindcss/postcss": "^4",
+    "@twa-dev/types": "^8.0.2",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "orval": "^7.6.0",
+    "tailwind-corner-smoothing": "^1.2.0",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

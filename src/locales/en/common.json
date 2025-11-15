@@ -1,0 +1,352 @@
+{
+  "header": {
+    "home": "Home",
+    "hackathons": "Hackathons",
+    "webinars": "Webinars",
+    "store": "Store",
+    "community": "Community",
+    "faq": "FAQ"
+  },
+  "language": {
+    "english": "EN",
+    "russian": "RU"
+  },
+  "home": {
+    "organizator": {
+      "title": "Become an organizer",
+      "description": "Organize hackathons on a platform with all the amenities and a huge community",
+      "button": "Become an organizer",
+      "modal": {
+        "title": "Become an Organizer",
+        "message_label": "Message",
+        "placeholder": "Describe your event or why you want to become an organizer...",
+        "cancel": "Cancel",
+        "send": "Send Request"
+      }
+    },
+    "events": {
+      "title": "Upcoming events",
+      "learn_more": "Learn More"
+    },
+    "sponsors": {
+      "title": "Our technology center partners"
+    }
+  },
+  "store": {
+    "title": "Store",
+    "loading": "Loading store...",
+    "banner": {
+      "title": "Welcome to the BAITC Store",
+      "subtitle": "Exchange your coins for exclusive rewards",
+      "description": "Explore our collection of exclusive merchandise and rewards available only for BAITC members",
+      "button": "Start Shopping"
+    },
+    "balance": {
+      "title": "Your Balance",
+      "coins": "HPC Coins",
+      "hint": "Earn more coins by participating in events"
+    },
+    "products": {
+      "title": "Available Products",
+      "loading": "Loading products...",
+      "no_products": "No products available at the moment."
+    },
+    "cart": {
+      "title": "Shopping Cart",
+      "empty": "Your cart is empty",
+      "total": "Total",
+      "your_balance": "Your Balance",
+      "coins": "coins",
+      "place_order": "Place Order",
+      "insufficient_balance": "Insufficient Balance",
+      "success": "Order placed successfully!"
+    },
+    "order": {
+      "order_number": "Order #",
+      "total": "Total: ",
+      "coins": "coins",
+      "cancel_order": "Cancel Order",
+      "status": {
+        "pending": "Pending",
+        "accepted": "Accepted",
+        "cancelled": "Cancelled",
+        "ready": "Ready"
+      }
+    },
+    "product": {
+      "add": "Add",
+      "remove": "Remove"
+    },
+    "orders": "Your Orders",
+    "show_all": "Show All",
+    "show_less": "Show Less"
+  },
+  "webinars": {
+    "title": "Webinars",
+    "loading": "Loading webinars...",
+    "learn_more": "Learn More",
+    "share": "Share"
+  },
+  "community": {
+    "title": "Community",
+    "loading": "Loading community...",
+    "banner": {
+      "title": "Join the Future of Innovation with community of BAITC 🚀",
+      "subtitle": "The Ultimate Hackathon Platform for Creators & Innovators",
+      "description": "BAITC is where ideas come to life! Connect with like-minded developers, designers, and entrepreneurs to build groundbreaking projects, compete in thrilling hackathons, and showcase your skills to the world. Ready to take on the challenge?",
+      "explore": "Explore"
+    },
+    "events": {
+      "title": "Community Events",
+      "search": {
+        "title": "Search Events",
+        "name": "Name",
+        "name_placeholder": "Event name",
+        "format": "Format",
+        "format_all": "All formats",
+        "format_online": "Online",
+        "format_offline": "Offline",
+        "location": "Location",
+        "location_placeholder": "Event location",
+        "specific_date": "Specific Date",
+        "from_date": "From Date"
+      },
+      "loading": "Loading events...",
+      "not_found": "No events found matching your criteria.",
+      "count": "events"
+    },
+    "leaderboard": {
+      "title": "Top Users",
+      "view_all": "View Leaderboard",
+      "top_3": "Top 3 Users",
+      "loading": "Loading",
+      "rank": "Rank",
+      "username": "Username",
+      "skills": "Skills",
+      "xp": "XP"
+    },
+    "users": {
+      "title": "Search Users",
+      "search": {
+        "title": "Search Users",
+        "name": "Name",
+        "name_placeholder": "User name",
+        "skills": "Skills",
+        "skills_placeholder": "Add a skill",
+        "skills_add": "Add",
+        "min_xp": "Min XP",
+        "min_xp_placeholder": "Minimum XP",
+        "max_xp": "Max XP",
+        "max_xp_placeholder": "Maximum XP"
+      },
+      "loading": "Loading users...",
+      "not_found": "No users found matching your criteria.",
+      "more_skills": "+{count} more"
+    }
+  },
+  "user": {
+    "title": "User Profile",
+    "loading": "Loading user profile...",
+    "profile": {
+      "title": "Profile",
+      "fullName": "Full Name",
+      "age": "Age",
+      "auth_platform_source": "Source",
+      "auth_platform_interests": "Interests",
+      "edit": "Edit",
+      "share": "Share",
+      "add_friend": "Add to friends",
+      "remove_friend": "Remove from friends",
+      "cancel_request": "Cancel request",
+      "no_fullname": "No Full Name",
+      "no_age": "No Age provided",
+      "years": "years"
+    },
+    "description": {
+      "title": "About",
+      "no_description": "No description available.",
+      "edit": "Edit",
+      "placeholder": "Write your description in markdown...",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saving": "Saving..."
+    },
+    "statistics": {
+      "title": "Statistics",
+      "xp": "XP",
+      "hackathons": "Hackathons",
+      "friends": "Friends",
+      "certificates": "Certificates",
+      "experience": "Experience",
+      "points": "Points",
+      "wallet": "Wallet"
+    },
+    "skills": {
+      "title": "Skills",
+      "no_skills": "No skills added yet.",
+      "add_skill": "Add new skill",
+      "add": "Add",
+      "adding": "Adding...",
+      "remove_tooltip": "Click to remove skill"
+    },
+    "friends": {
+      "title": "Friends",
+      "no_friends": "No friends yet."
+    },
+    "friend_requests": {
+      "title": "Friend Requests",
+      "no_requests": "No friend requests.",
+      "decline": "Decline",
+      "accept": "Accept"
+    },
+    "friend_request_modal": {
+      "title": "Send Friend Request",
+      "message": "Message",
+      "message_placeholder": "Write a message to introduce yourself...",
+      "cancel": "Cancel",
+      "send": "Send"
+    },
+    "edit_modal": {
+      "title": "Edit Profile",
+      "full_name": "Full Name",
+      "age": "Age",
+      "platform_source": "How did you learn about us?",
+      "platform_interests": "What interests you on our platform?",
+      "save": "Save Changes",
+      "cancel": "Cancel"
+    },
+    "hackathons": {
+      "title": "Hackathons",
+      "no_hackathons": "No hackathons participated yet.",
+      "winner": "Winner"
+    },
+    "certificates": {
+      "title": "Certificates",
+      "no_certificates": "No certificates yet.",
+      "issued_at": "Issued at:",
+      "view_certificate": "View Certificate"
+    }
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "questions": {
+      "what_is_wrap": {
+        "question": "What is Wrap?",
+        "answer": "Wrap is a platform that connects developers, designers, and innovators to participate in hackathons, collaborate on projects, and showcase their skills."
+      },
+      "how_to_participate": {
+        "question": "How do I participate in a hackathon?",
+        "answer": "To participate in a hackathon, you need to create an account, browse available hackathons, and register for the one you're interested in. You can either join an existing team or create your own."
+      },
+      "benefits": {
+        "question": "What are the benefits of participating?",
+        "answer": "Participants can win prizes, gain experience points (XP), network with other developers, learn new technologies, and potentially get noticed by sponsors and employers."
+      },
+      "teams": {
+        "question": "How do teams work?",
+        "answer": "Teams can be formed before or during the hackathon. Each team can have multiple members with different roles. You can create a team, join an existing one, or participate individually."
+      },
+      "after_hackathon": {
+        "question": "What happens after a hackathon?",
+        "answer": "After a hackathon, teams submit their projects for judging. Winners are selected based on various criteria, and prizes are awarded. All participants receive experience points for their participation."
+      }
+    }
+  },
+  "hackathons": {
+    "title": "Hackathons",
+    "filters": {
+      "title": "Filters",
+      "search_name": "Search by name",
+      "name_placeholder": "Hackathon name",
+      "format": "Format",
+      "all_formats": "All formats",
+      "online": "Online",
+      "offline": "Offline",
+      "prize_fund": "Prize fund",
+      "min": "Min",
+      "max": "Max",
+      "start_date": "Start date"
+    },
+    "list": {
+      "loading": "Loading hackathons...",
+      "no_results": "No hackathons found",
+      "loading_more": "Loading more hackathons..."
+    },
+    "card": {
+      "format": "Format",
+      "prize_fund": "Prize fund",
+      "start_date": "Start date",
+      "view_details": "View Details"
+    },
+    "detail": {
+      "loading": "Hackathon is loading...",
+      "participate": "Participate",
+      "general_info": "General Information",
+      "winners": "Winners",
+      "tracks": "Tracks",
+      "prize_fund": "Prize Fund",
+      "track_winners": "Track Winners",
+      "track_prizes": "Each track features prizes for the top projects",
+      "participants": "Participants",
+      "total_participants": "Total Participants",
+      "total_teams": "Total Teams",
+      "view_participants": "View Participants",
+      "register_solo": "Register as Solo",
+      "view_teams": "View Teams",
+      "register_team": "Register Team",
+      "schedule": "Schedule",
+      "faq": "FAQ"
+    },
+    "teams": {
+      "title": "Teams",
+      "create_team": "Create Team",
+      "your_team": "Your Team",
+      "team_name": "Team Name",
+      "description": "Description",
+      "members": "Members",
+      "actions": "Actions",
+      "role": "Role",
+      "skills": "Skills",
+      "profile": "Profile",
+      "no_skills": "No skills listed",
+      "view_profile": "View Profile",
+      "join": "Join",
+      "joining": "Joining...",
+      "leave": "Leave Team",
+      "share": "Share",
+      "pending_requests": "Pending Join Requests",
+      "no_pending": "No pending requests",
+      "approve": "Approve",
+      "decline": "Decline",
+      "remove": "Remove",
+      "other_teams": "Other Teams",
+      "no_teams": "No teams created yet",
+      "expand": "Expand",
+      "collapse": "Collapse",
+      "leader": "Leader",
+      "member": "Member"
+    },
+    "participants": {
+      "title": "Participants",
+      "register": "Register",
+      "registering": "Registering...",
+      "no_participants": "No participants registered yet",
+      "username": "Username",
+      "skills": "Skills",
+      "xp": "XP",
+      "profile": "Profile",
+      "no_skills": "No skills listed",
+      "view_profile": "View Profile" 
+    },
+    "submit": {
+      "title": "Submit Project",
+      "repository": "Repository URL",
+      "repository_placeholder": "GitHub repository URL",
+      "presentation": "Presentation URL",
+      "presentation_placeholder": "Google Slides, PDF, or other presentation URL",
+      "submit_button": "Submit Project",
+      "submitting": "Submitting...",
+      "cancel": "Cancel"
+    }
+  }
+} 

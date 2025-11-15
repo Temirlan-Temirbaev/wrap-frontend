@@ -1,0 +1,2901 @@
+openapi: 3.0.0
+paths:
+  /get-levels:
+    get:
+      operationId: AppController_getLevels
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      tags:
+        - App
+  /get-reports:
+    get:
+      operationId: AppController_getReports
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      tags:
+        - App
+  /send-notification:
+    post:
+      operationId: AppController_sendNotification
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendNotificationDto'
+      responses:
+        '201':
+          description: ''
+      security:
+        - bearer: []
+      tags:
+        - App
+  /user/login:
+    post:
+      description: >-
+        Supports both Telegram authentication (using tgWebAppData) or direct
+        password authentication (using user_id, username, and password as query
+        parameters)
+      operationId: loginUser
+      parameters:
+        - name: password
+          required: false
+          in: query
+          description: Password for direct authentication (bypasses Telegram auth)
+          schema:
+            type: string
+        - name: user_id
+          required: false
+          in: query
+          description: User ID for password authentication
+          schema:
+            type: string
+        - name: username
+          required: false
+          in: query
+          description: Username for password authentication
+          schema:
+            type: string
+        - name: tgWebAppData
+          required: false
+          in: query
+          description: Telegram Web App authentication data
+          schema:
+            type: string
+      responses:
+        '200':
+          description: JWT token
+          content:
+            application/json:
+              schema:
+                type: string
+        '400':
+          description: Bad request or authentication failed
+        '401':
+          description: Unauthorized - invalid password or Telegram data
+      summary: Login user with Telegram or password
+      tags:
+        - User
+  /user:
+    get:
+      operationId: getUsers
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+      summary: Get all users
+      tags:
+        - User
+  /user/user-id/{user_id}:
+    get:
+      operationId: getUserById
+      parameters:
+        - name: user_id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+      summary: Get user by ID
+      tags:
+        - User
+  /user/check-login:
+    get:
+      operationId: checkLogin
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+      security:
+        - bearer: []
+      summary: Check user login status
+      tags:
+        - User
+  /user/top-players/{limit}:
+    get:
+      operationId: getTopPlayersByXp
+      parameters:
+        - name: limit
+          required: true
+          in: path
+          schema:
+            type: number
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+      summary: Get top players by XP
+      tags:
+        - User
+  /user/search:
+    get:
+      operationId: searchUsers
+      parameters:
+        - name: maxXp
+          required: false
+          in: query
+          schema:
+            type: number
+        - name: minXp
+          required: false
+          in: query
+          schema:
+            type: number
+        - name: skills
+          required: false
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+        - name: name
+          required: false
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+      summary: Search users
+      tags:
+        - User
+  /user/edit-description:
+    put:
+      operationId: editDescription
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              example:
+                description: New description
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: boolean
+      security:
+        - bearer: []
+      summary: Edit user description
+      tags:
+        - User
+  /user/remove-friend:
+    put:
+      operationId: removeFriend
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              example:
+                friend_id: '12345'
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: boolean
+      security:
+        - bearer: []
+      summary: Remove a friend
+      tags:
+        - User
+  /user/add-skill:
+    put:
+      operationId: addSkill
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              example:
+                skill: JavaScript
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: boolean
+      security:
+        - bearer: []
+      summary: Add a skill to user profile
+      tags:
+        - User
+  /user/remove-skill:
+    put:
+      operationId: removeSkill
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              example:
+                skill: JavaScript
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: boolean
+      security:
+        - bearer: []
+      summary: Remove a skill from user profile
+      tags:
+        - User
+  /user/primary-auth:
+    put:
+      operationId: setPrimaryAuth
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              example:
+                auth_platform_source: Telegram
+                auth_platform_interests: JavaScript
+                full_name: John Doe
+                age: 25
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: boolean
+      security:
+        - bearer: []
+      summary: Set primary authentication method
+      tags:
+        - User
+  /user/ban-user:
+    put:
+      operationId: banUser
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              example:
+                user_id: '12345'
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: boolean
+      security:
+        - bearer: []
+      summary: Ban a user
+      tags:
+        - User
+  /user/unban-user:
+    put:
+      operationId: unbanUser
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              example:
+                user_id: '12345'
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: boolean
+      security:
+        - bearer: []
+      summary: Unban a user
+      tags:
+        - User
+  /user/organizer-request:
+    post:
+      operationId: createOrganizerRequest
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              example:
+                reason: I want to organize events for the community
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrganizerRequest'
+      security:
+        - bearer: []
+      summary: Create a request to become an organizer
+      tags:
+        - User
+  /user/organizer-requests:
+    get:
+      operationId: getOrganizerRequests
+      parameters:
+        - name: status
+          required: false
+          in: query
+          schema:
+            enum:
+              - pending
+              - approved
+              - rejected
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OrganizerRequest'
+      security:
+        - bearer: []
+      summary: Get all organizer requests
+      tags:
+        - User
+  /product:
+    get:
+      operationId: getProducts
+      parameters: []
+      responses:
+        '200':
+          description: Returns all products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+      summary: Get all products
+      tags:
+        - Product
+    post:
+      operationId: createProduct
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  example: Product Title
+                description:
+                  type: string
+                  example: Product Description
+                price:
+                  type: number
+                  example: 99.99
+                img:
+                  type: string
+                  format: binary
+                  description: Product image file
+              required:
+                - title
+                - description
+                - price
+                - img
+      responses:
+        '201':
+          description: Product created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+      security:
+        - bearer: []
+      summary: Create a new product
+      tags:
+        - Product
+  /product/{id}:
+    get:
+      operationId: getProductById
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Product ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Returns the product
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+      summary: Get product by ID
+      tags:
+        - Product
+    put:
+      operationId: updateProduct
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Product ID
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  example: Updated Product Title
+                description:
+                  type: string
+                  example: Updated Product Description
+                price:
+                  type: number
+                  example: 129.99
+                img:
+                  type: string
+                  format: binary
+                  description: Updated product image file
+      responses:
+        '200':
+          description: Product updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+      security:
+        - bearer: []
+      summary: Update a product
+      tags:
+        - Product
+    delete:
+      operationId: deleteProduct
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Product ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Product deleted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+      security:
+        - bearer: []
+      summary: Delete a product
+      tags:
+        - Product
+  /order:
+    get:
+      operationId: getAllOrders
+      parameters: []
+      responses:
+        '200':
+          description: Returns all orders
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Order'
+      security:
+        - bearer: []
+      summary: Get all orders (admin only)
+      tags:
+        - Order
+    post:
+      operationId: placeOrder
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlaceOrderDto'
+      responses:
+        '201':
+          description: Order placed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+      security:
+        - bearer: []
+      summary: Place a new order
+      tags:
+        - Order
+  /order/id/{id}:
+    get:
+      operationId: getOrderById
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Order ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Returns the order
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+      summary: Get order by ID
+      tags:
+        - Order
+  /order/user:
+    get:
+      operationId: getUserOrders
+      parameters: []
+      responses:
+        '200':
+          description: Returns orders for the current user
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Order'
+      security:
+        - bearer: []
+      summary: Get orders for the current user
+      tags:
+        - Order
+  /order/accept/{id}:
+    post:
+      operationId: acceptOrder
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Order ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Order accepted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+      security:
+        - bearer: []
+      summary: Accept an order (admin only)
+      tags:
+        - Order
+  /order/cancel/{id}:
+    delete:
+      operationId: cancelOrder
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Order ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Order cancelled successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+      security:
+        - bearer: []
+      summary: Cancel an order
+      tags:
+        - Order
+  /friend-request/sended:
+    get:
+      operationId: getSendedFriendRequests
+      parameters: []
+      responses:
+        '200':
+          description: List of sent friend requests
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FriendRequest'
+      security:
+        - bearer: []
+      summary: Get friend requests sent by the user
+      tags:
+        - Friend Requests
+  /friend-request/received:
+    get:
+      operationId: getReceivedFriendRequests
+      parameters: []
+      responses:
+        '200':
+          description: List of received friend requests
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FriendRequest'
+      security:
+        - bearer: []
+      summary: Get friend requests received by the user
+      tags:
+        - Friend Requests
+  /friend-request/send:
+    post:
+      operationId: sendFriendRequest
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              properties:
+                receiver_id:
+                  type: string
+                message:
+                  type: string
+              example:
+                receiver_id: '12345'
+                message: Let's be friends!
+      responses:
+        '200':
+          description: Friend request sent successfully
+          content:
+            application/json:
+              schema:
+                type: boolean
+      security:
+        - bearer: []
+      summary: Send a friend request
+      tags:
+        - Friend Requests
+  /friend-request/accept:
+    post:
+      operationId: acceptFriendRequest
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              properties:
+                request_id:
+                  type: string
+              example:
+                request_id: '12345'
+      responses:
+        '200':
+          description: Friend request accepted successfully
+          content:
+            application/json:
+              schema:
+                type: boolean
+      security:
+        - bearer: []
+      summary: Accept a friend request
+      tags:
+        - Friend Requests
+  /friend-request/cancel:
+    post:
+      operationId: cancelFriendRequest
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              properties:
+                request_id:
+                  type: string
+              example:
+                request_id: '12345'
+      responses:
+        '200':
+          description: Friend request cancelled successfully
+          content:
+            application/json:
+              schema:
+                type: boolean
+      security:
+        - bearer: []
+      summary: Cancel a friend request
+      tags:
+        - Friend Requests
+  /community/events:
+    get:
+      operationId: getCommunityEvents
+      parameters: []
+      responses:
+        '200':
+          description: List of all community events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CommunityEvent'
+      summary: Get all community events
+      tags:
+        - Community
+    post:
+      operationId: createCommunityEvent
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  example: Tech Meetup 2023
+                description:
+                  type: string
+                  example: >-
+                    Join us for an exciting tech meetup where we will discuss
+                    the latest trends in AI and machine learning.
+                date:
+                  type: string
+                  format: date-time
+                  example: '2023-12-15T18:00:00Z'
+                location:
+                  type: string
+                  example: Tech Hub, 123 Innovation Street
+                format:
+                  type: string
+                  enum:
+                    - online
+                    - offline
+                  example: offline
+                banner:
+                  type: string
+                  format: binary
+                  description: Event banner image
+              required:
+                - name
+                - description
+                - format
+      responses:
+        '201':
+          description: The community event has been successfully created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommunityEvent'
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden - requires admin role
+      security:
+        - bearer: []
+      summary: Create a new community event
+      tags:
+        - Community
+  /community/events/id/{id}:
+    get:
+      operationId: getCommunityEventById
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Community event ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The community event
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommunityEvent'
+        '404':
+          description: Community event not found
+      summary: Get community event by ID
+      tags:
+        - Community
+  /community/events/search:
+    get:
+      operationId: searchCommunityEvents
+      parameters:
+        - name: name
+          required: false
+          in: query
+          schema:
+            type: string
+        - name: format
+          required: false
+          in: query
+          schema:
+            enum:
+              - online
+              - offline
+            type: string
+        - name: location
+          required: false
+          in: query
+          schema:
+            type: string
+        - name: date
+          required: false
+          in: query
+          schema:
+            format: date-time
+            type: string
+        - name: fromDate
+          required: false
+          in: query
+          schema:
+            format: date-time
+            type: string
+      responses:
+        '200':
+          description: List of community events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CommunityEvent'
+      summary: Search community events
+      tags:
+        - Community
+  /community/events/{id}:
+    delete:
+      operationId: deleteCommunityEvent
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Community event ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The community event has been successfully deleted
+          content:
+            application/json:
+              schema:
+                type: boolean
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden - requires admin role
+        '404':
+          description: Community event not found
+      security:
+        - bearer: []
+      summary: Delete a community event
+      tags:
+        - Community
+    put:
+      operationId: updateCommunityEvent
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Community event ID
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  example: Updated Tech Meetup 2023
+                description:
+                  type: string
+                  example: Updated description for our exciting tech meetup.
+                date:
+                  type: string
+                  format: date-time
+                  example: '2023-12-20T19:00:00Z'
+                location:
+                  type: string
+                  example: New Tech Hub, 456 Innovation Avenue
+                format:
+                  type: string
+                  enum:
+                    - online
+                    - offline
+                  example: online
+                banner:
+                  type: string
+                  format: binary
+                  description: Updated event banner image
+      responses:
+        '200':
+          description: The community event has been successfully updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommunityEvent'
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden - requires admin role
+        '404':
+          description: Community event not found
+      security:
+        - bearer: []
+      summary: Update a community event
+      tags:
+        - Community
+  /community/webinars:
+    get:
+      operationId: getWebinars
+      parameters: []
+      responses:
+        '200':
+          description: List of all webinars
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Webinar'
+      summary: Get all webinars
+      tags:
+        - Community
+    post:
+      operationId: createWebinar
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  example: Introduction to Web Development
+                youtubeIframe:
+                  type: string
+                  example: https://www.youtube.com/watch?v=dQw4w9WgXcQ
+                cardImage:
+                  type: string
+                  format: binary
+                  description: Webinar card image
+              required:
+                - title
+                - youtubeIframe
+      responses:
+        '201':
+          description: The webinar has been successfully created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Webinar'
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden - requires admin role
+      security:
+        - bearer: []
+      summary: Create a new webinar
+      tags:
+        - Community
+  /community/webinars/id/{id}:
+    get:
+      operationId: getWebinarById
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Webinar ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The webinar details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Webinar'
+        '404':
+          description: Webinar not found
+      summary: Get webinar by ID
+      tags:
+        - Community
+  /community/webinars/{id}:
+    put:
+      operationId: updateWebinar
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Webinar ID
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  example: Updated Web Development Webinar
+                youtubeIframe:
+                  type: string
+                  example: https://www.youtube.com/watch?v=dQw4w9WgXcQ
+                cardImage:
+                  type: string
+                  format: binary
+                  description: Updated webinar card image
+      responses:
+        '200':
+          description: The webinar has been successfully updated
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden - requires admin role
+        '404':
+          description: Webinar not found
+      security:
+        - bearer: []
+      summary: Update a webinar
+      tags:
+        - Community
+    delete:
+      operationId: deleteWebinar
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Webinar ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The webinar has been successfully deleted
+          content:
+            application/json:
+              schema:
+                type: boolean
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden - requires admin role
+        '404':
+          description: Webinar not found
+      security:
+        - bearer: []
+      summary: Delete a webinar
+      tags:
+        - Community
+  /hackathon/search:
+    get:
+      operationId: searchHackathons
+      parameters:
+        - name: name
+          required: false
+          in: query
+          description: Search by hackathon name
+          schema:
+            type: string
+        - name: format
+          required: false
+          in: query
+          description: Filter by format
+          schema:
+            enum:
+              - online
+              - offline
+            type: string
+        - name: minPrizeFund
+          required: false
+          in: query
+          description: Minimum prize fund
+          schema:
+            type: number
+        - name: maxPrizeFund
+          required: false
+          in: query
+          description: Maximum prize fund
+          schema:
+            type: number
+        - name: startDateFrom
+          required: false
+          in: query
+          description: Start date from (ISO format)
+          schema:
+            type: string
+        - name: startDateTo
+          required: false
+          in: query
+          description: Start date to (ISO format)
+          schema:
+            type: string
+        - name: organizatorId
+          required: false
+          in: query
+          description: Filter by organizator ID
+          schema:
+            type: string
+        - name: page
+          required: false
+          in: query
+          description: 'Page number (default: 1)'
+          schema:
+            type: number
+        - name: take
+          required: false
+          in: query
+          description: 'Items per page (default: 10)'
+          schema:
+            type: number
+      responses:
+        '200':
+          description: Search results with pagination
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  hackathons:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Hackathon'
+                  total:
+                    type: number
+                  page:
+                    type: number
+                  take:
+                    type: number
+      summary: Search hackathons by criteria
+      tags:
+        - Hackathon
+  /hackathon:
+    get:
+      operationId: getHackathons
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Hackathon'
+      summary: Get all hackathons
+      tags:
+        - Hackathon
+    post:
+      operationId: createHackathon
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  example: AI Hackathon 2023
+                general_info:
+                  type: string
+                  example: A hackathon focused on AI innovations
+                prize_fund:
+                  type: number
+                  example: 10000
+                location_info:
+                  type: string
+                  example: Online via Zoom
+                format:
+                  type: string
+                  enum:
+                    - online
+                    - offline
+                  example: online
+                faq:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      question:
+                        type: string
+                        example: What is a hackathon?
+                      answer:
+                        type: string
+                        example: >-
+                          A hackathon is a collaborative event where
+                          participants develop solutions in a short time period.
+                  example:
+                    - question: What is a hackathon?
+                      answer: >-
+                        A hackathon is a collaborative event where participants
+                        develop solutions in a short time period.
+                    - question: How do I register?
+                      answer: >-
+                        You can register by creating an account and joining a
+                        team.
+                xp:
+                  type: number
+                  example: 500
+                start_date:
+                  type: string
+                  format: date-time
+                  example: '2023-12-01T10:00:00Z'
+                program_info:
+                  type: string
+                  example: Detailed program information
+                tracks:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                        example: AI Track
+                      prize_fund:
+                        type: number
+                        example: 2000
+                      info:
+                        type: string
+                        example: Track for AI solutions
+                  example:
+                    - name: AI Track
+                      prize_fund: 2000
+                      info: Track for AI solutions
+                    - name: Blockchain Track
+                      prize_fund: 3000
+                      info: Track for blockchain solutions
+                banner:
+                  type: object
+                  example:
+                    title: AI Hackathon 2023
+                    subtitle: Innovate with AI
+                    description: >-
+                      Join us for an exciting hackathon focused on AI
+                      innovations
+                    image: banner.jpg
+                    button_text: Register Now
+                banner_image:
+                  type: string
+                  format: binary
+                card_image_file:
+                  type: string
+                  format: binary
+      responses:
+        '201':
+          description: Hackathon created successfully
+      security:
+        - bearer: []
+      summary: Create a new hackathon
+      tags:
+        - Hackathon
+  /hackathon/{id}:
+    get:
+      operationId: getHackathonById
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Hackathon ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Hackathon'
+      summary: Get hackathon by ID
+      tags:
+        - Hackathon
+    put:
+      operationId: updateHackathon
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Hackathon ID
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  example: AI Hackathon 2023 (Updated)
+                general_info:
+                  type: string
+                  example: Updated information about the hackathon
+                prize_fund:
+                  type: number
+                  example: 15000
+                location_info:
+                  type: string
+                  example: Online via Zoom and Discord
+                format:
+                  type: string
+                  enum:
+                    - online
+                    - offline
+                  example: online
+                faq:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      question:
+                        type: string
+                        example: What is a hackathon?
+                      answer:
+                        type: string
+                        example: >-
+                          A hackathon is a collaborative event where
+                          participants develop solutions in a short time period.
+                  example:
+                    - question: What is a hackathon?
+                      answer: >-
+                        A hackathon is a collaborative event where participants
+                        develop solutions in a short time period.
+                    - question: How do I register?
+                      answer: >-
+                        You can register by creating an account and joining a
+                        team.
+                    - question: Is there a prize?
+                      answer: >-
+                        Yes, the total prize fund is $15,000 distributed across
+                        tracks.
+                xp:
+                  type: number
+                  example: 600
+                start_date:
+                  type: string
+                  format: date-time
+                  example: '2023-12-15T10:00:00Z'
+                program_info:
+                  type: string
+                  example: Updated program information
+                tracks:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                        example: AI Track
+                      prize_fund:
+                        type: number
+                        example: 2000
+                      info:
+                        type: string
+                        example: Track for AI solutions
+                  example:
+                    - name: AI Track (Updated)
+                      prize_fund: 2500
+                      info: Updated track for AI solutions
+                    - name: Blockchain Track
+                      prize_fund: 3500
+                      info: Updated track for blockchain solutions
+                banner:
+                  type: object
+                  example:
+                    title: AI Hackathon 2023 (Updated)
+                    subtitle: Innovate with AI
+                    description: >-
+                      Join us for an exciting hackathon focused on AI
+                      innovations
+                    image: updated-banner.jpg
+                    button_text: Register Now
+                banner_image:
+                  type: string
+                  format: binary
+                card_image_file:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: Hackathon updated successfully
+      security:
+        - bearer: []
+      summary: Update a hackathon
+      tags:
+        - Hackathon
+    delete:
+      operationId: deleteHackathon
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Hackathon ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Hackathon deleted successfully
+      security:
+        - bearer: []
+      summary: Delete a hackathon
+      tags:
+        - Hackathon
+  /hackathon/{id}/register:
+    post:
+      operationId: registerSoloForHackathon
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Hackathon ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successfully registered for the hackathon
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: Successfully registered for the hackathon
+        '409':
+          description: Already registered for this hackathon
+      security:
+        - bearer: []
+      summary: Register as a solo participant for a hackathon
+      tags:
+        - Hackathon
+  /hackathon/{id}/register-team/{teamId}:
+    post:
+      operationId: registerTeamForHackathon
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Hackathon ID
+          schema:
+            type: string
+        - name: teamId
+          required: true
+          in: path
+          description: Team ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Team successfully registered for the hackathon
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: Team successfully registered for the hackathon
+        '400':
+          description: Team does not belong to this hackathon or has no members
+        '404':
+          description: Team or hackathon not found
+        '409':
+          description: Team is already registered for this hackathon
+      security:
+        - bearer: []
+      summary: Register a team for a hackathon
+      tags:
+        - Hackathon
+  /hackathon/{id}/submit:
+    post:
+      operationId: submitProjectForHackathon
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Hackathon ID
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmitDto'
+      responses:
+        '200':
+          description: Project successfully submitted for the hackathon
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  hackathon_id:
+                    type: string
+                    example: 507f1f77bcf86cd799439011
+                  user_id:
+                    type: string
+                    example: 507f1f77bcf86cd799439011
+                  presentation_url:
+                    type: string
+                    example: https://example.com/presentation
+                  repository_url:
+                    type: string
+                    example: https://example.com/repository
+                  team_id:
+                    type: string
+                    example: 507f1f77bcf86cd799439011
+        '409':
+          description: User is already submitted for this hackathon
+      security:
+        - bearer: []
+      summary: Submit a project for a hackathon
+      tags:
+        - Hackathon
+  /hackathon/{id}/finish:
+    post:
+      operationId: finishHackathon
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Hackathon ID
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                winners_ids:
+                  type: array
+                  items:
+                    type: string
+                  description: Array of user IDs who won the hackathon
+                  example:
+                    - 507f1f77bcf86cd799439011
+                    - 507f1f77bcf86cd799439012
+                certificate:
+                  type: string
+                  format: binary
+                  description: Certificate file to be uploaded
+              required:
+                - winners_ids
+      responses:
+        '200':
+          description: Hackathon finished successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: Hackathon finished successfully
+        '403':
+          description: User does not have permission to finish the hackathon
+        '404':
+          description: Hackathon not found
+      security:
+        - bearer: []
+      summary: Finish a hackathon and declare winners
+      tags:
+        - Hackathon
+  /team/create:
+    post:
+      operationId: createTeam
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+                - hackathon_id
+              properties:
+                name:
+                  type: string
+                  example: Team Innovators
+                description:
+                  type: string
+                  example: A team focused on innovative solutions
+                hackathon_id:
+                  type: string
+                  example: 6123456789abcdef01234567
+      responses:
+        '201':
+          description: Team created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  _id:
+                    type: string
+                  name:
+                    type: string
+                  description:
+                    type: string
+                  hackathon_id:
+                    type: string
+                  members:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        user:
+                          type: object
+                        role:
+                          type: string
+                          enum:
+                            - LEADER
+                            - MEMBER
+                        joined_at:
+                          type: string
+                          format: date-time
+                  join_requests:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        user:
+                          type: object
+                        status:
+                          type: string
+                          enum:
+                            - PENDING
+                            - ACCEPTED
+                            - REJECTED
+                        created_at:
+                          type: string
+                          format: date-time
+                        processed_at:
+                          type: string
+                          format: date-time
+                        _id:
+                          type: string
+                  created_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: Bad request - You are already a member of a team for this hackathon
+        '404':
+          description: Hackathon not found
+      security:
+        - bearer: []
+      summary: Create a new team
+      tags:
+        - Team
+  /team/{id}:
+    get:
+      operationId: getTeamById
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Team ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Team details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  _id:
+                    type: string
+                  name:
+                    type: string
+                  description:
+                    type: string
+                  hackathon_id:
+                    type: string
+                  members:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        user:
+                          type: object
+                        role:
+                          type: string
+                          enum:
+                            - LEADER
+                            - MEMBER
+                        joined_at:
+                          type: string
+                          format: date-time
+                  join_requests:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        user:
+                          type: object
+                        status:
+                          type: string
+                          enum:
+                            - PENDING
+                            - ACCEPTED
+                            - REJECTED
+                        created_at:
+                          type: string
+                          format: date-time
+                        processed_at:
+                          type: string
+                          format: date-time
+                        _id:
+                          type: string
+                  created_at:
+                    type: string
+                    format: date-time
+        '404':
+          description: Team not found
+      summary: Get team by ID
+      tags:
+        - Team
+  /team/hackathon/{hackathonId}:
+    get:
+      operationId: getTeamsByHackathonId
+      parameters:
+        - name: hackathonId
+          required: true
+          in: path
+          description: Hackathon ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of teams for the hackathon
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    _id:
+                      type: string
+                    name:
+                      type: string
+                    description:
+                      type: string
+                    hackathon_id:
+                      type: string
+                    members:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          user:
+                            type: object
+                          role:
+                            type: string
+                            enum:
+                              - LEADER
+                              - MEMBER
+                          joined_at:
+                            type: string
+                            format: date-time
+                    join_requests:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          user:
+                            type: object
+                          status:
+                            type: string
+                            enum:
+                              - PENDING
+                              - ACCEPTED
+                              - REJECTED
+                          created_at:
+                            type: string
+                            format: date-time
+                          processed_at:
+                            type: string
+                            format: date-time
+                          _id:
+                            type: string
+                    created_at:
+                      type: string
+                      format: date-time
+      summary: Get teams by hackathon ID
+      tags:
+        - Team
+  /team/user/{userId}:
+    get:
+      operationId: getTeamsByUserId
+      parameters:
+        - name: userId
+          required: true
+          in: path
+          description: User ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of teams the user is a member of
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    _id:
+                      type: string
+                    name:
+                      type: string
+                    description:
+                      type: string
+                    hackathon_id:
+                      type: string
+                    members:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          user:
+                            type: object
+                          role:
+                            type: string
+                            enum:
+                              - LEADER
+                              - MEMBER
+                          joined_at:
+                            type: string
+                            format: date-time
+                    join_requests:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          user:
+                            type: object
+                          status:
+                            type: string
+                            enum:
+                              - PENDING
+                              - ACCEPTED
+                              - REJECTED
+                          created_at:
+                            type: string
+                            format: date-time
+                          processed_at:
+                            type: string
+                            format: date-time
+                          _id:
+                            type: string
+                    created_at:
+                      type: string
+                      format: date-time
+      summary: Get teams by user ID
+      tags:
+        - Team
+  /team/{id}/join:
+    post:
+      operationId: requestToJoinTeam
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Team ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Join request sent successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: Join request sent successfully
+        '400':
+          description: >-
+            You are already a member of a team for this hackathon or have a
+            pending request
+        '404':
+          description: Team not found
+      security:
+        - bearer: []
+      summary: Request to join a team
+      tags:
+        - Team
+  /team/{id}/process-request/{requestId}:
+    post:
+      operationId: processJoinRequest
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Team ID
+          schema:
+            type: string
+        - name: requestId
+          required: true
+          in: path
+          description: Join Request ID
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - status
+              properties:
+                status:
+                  type: string
+                  enum:
+                    - ACCEPTED
+                    - REJECTED
+                  example: ACCEPTED
+                  description: Status to set for the join request
+      responses:
+        '200':
+          description: Join request processed successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: Join request accepted successfully
+        '400':
+          description: User is already a member of a team for this hackathon
+        '403':
+          description: Only the team leader can process join requests
+        '404':
+          description: Team or join request not found
+      security:
+        - bearer: []
+      summary: Process a join request (accept or reject)
+      tags:
+        - Team
+  /team/{id}/leave:
+    post:
+      operationId: leaveTeam
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Team ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Left team successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: You left the team successfully
+        '404':
+          description: Team not found or you are not a member
+      security:
+        - bearer: []
+      summary: Leave a team
+      tags:
+        - Team
+  /team/{id}/remove/{memberId}:
+    post:
+      operationId: removeTeamMember
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Team ID
+          schema:
+            type: string
+        - name: memberId
+          required: true
+          in: path
+          description: Member User ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Member removed successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: Member removed successfully
+        '400':
+          description: Cannot remove yourself. Use leaveTeam method instead
+        '403':
+          description: Only the team leader can remove members
+        '404':
+          description: Team or member not found
+      security:
+        - bearer: []
+      summary: Remove a member from a team
+      tags:
+        - Team
+info:
+  title: Wrap API Documentation
+  description: ''
+  version: '1.0'
+  contact: {}
+tags: []
+servers:
+  - url: /api
+  - url: /
+components:
+  securitySchemes:
+    bearer:
+      scheme: bearer
+      bearerFormat: JWT
+      type: http
+  schemas:
+    SendNotificationDto:
+      type: object
+      properties:
+        message:
+          type: string
+          description: Message to send
+          example: Hello, world!
+      required:
+        - message
+    Certificate:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Certificate name
+        given_at:
+          format: date-time
+          type: string
+          description: Date when certificate was given
+        img:
+          type: string
+          description: Certificate image URL
+      required:
+        - name
+        - given_at
+        - img
+    Friend:
+      type: object
+      properties:
+        user_id:
+          type: string
+          description: Friend's user ID
+        username:
+          type: string
+          description: Friend's username
+      required:
+        - user_id
+        - username
+    UserHackathon:
+      type: object
+      properties:
+        _id:
+          type: string
+          description: MongoDB ObjectId
+          example: 507f1f77bcf86cd799439011
+        name:
+          type: string
+          description: Hackathon name
+          example: AI Hackathon 2023
+        card_image:
+          type: string
+          description: Card image URL
+        is_winner:
+          type: boolean
+          description: Is user won the hackathon
+          example: false
+      required:
+        - _id
+        - name
+        - card_image
+        - is_winner
+    User:
+      type: object
+      properties:
+        _id:
+          type: string
+          description: MongoDB ObjectId
+          example: 507f1f77bcf86cd799439011
+        username:
+          type: string
+          description: Username
+        password:
+          type: string
+          description: Hashed password
+          example: '1234567890'
+          nullable: true
+        role:
+          type: string
+          description: User role
+          enum:
+            - organizer
+            - admin
+            - user
+        description:
+          type: string
+          description: User description
+        coins:
+          type: number
+          description: Amount of coins
+        user_id:
+          type: string
+          description: Telegram user ID
+        full_name:
+          type: string
+          description: Full name
+          nullable: true
+        age:
+          type: number
+          description: User age
+          nullable: true
+        auth_platform_source:
+          type: string
+          description: Authentication platform source
+          nullable: true
+        auth_platform_interests:
+          type: string
+          description: Authentication platform interests
+          nullable: true
+        xp:
+          type: number
+          description: Experience points
+        skills:
+          description: User skills
+          type: array
+          items:
+            type: string
+        certificates:
+          description: User certificates
+          type: array
+          items:
+            $ref: '#/components/schemas/Certificate'
+        friends:
+          description: User friends
+          type: array
+          items:
+            $ref: '#/components/schemas/Friend'
+        notifications_enabled:
+          type: boolean
+          description: Notifications enabled status
+          default: true
+        is_banned:
+          type: boolean
+          description: User banned status
+          default: false
+        hackathons:
+          description: Hackathons where user participated
+          type: array
+          items:
+            $ref: '#/components/schemas/UserHackathon'
+      required:
+        - _id
+        - username
+        - password
+        - role
+        - description
+        - coins
+        - user_id
+        - full_name
+        - age
+        - auth_platform_source
+        - auth_platform_interests
+        - xp
+        - skills
+        - certificates
+        - friends
+        - notifications_enabled
+        - is_banned
+        - hackathons
+    OrganizerRequest:
+      type: object
+      properties:
+        _id:
+          type: string
+          description: MongoDB ObjectId
+          example: 507f1f77bcf86cd799439011
+        user_id:
+          type: string
+          description: User ID who submitted the request
+          example: 507f1f77bcf86cd799439011
+        username:
+          type: string
+          description: Username of the requester
+          example: John Doe
+        reason:
+          type: string
+          description: Reason for becoming an organizer
+          example: >-
+            I have a lot of experience in the field and I want to help the
+            community
+        status:
+          type: string
+          description: Request status
+          enum:
+            - pending
+            - approved
+            - rejected
+          default: pending
+        created_at:
+          format: date-time
+          type: string
+          description: Date when the request was created
+          example: '2021-01-01T00:00:00.000Z'
+      required:
+        - _id
+        - user_id
+        - username
+        - reason
+        - status
+        - created_at
+    Product:
+      type: object
+      properties:
+        _id:
+          type: string
+          description: The unique identifier of the product
+          example: 507f1f77bcf86cd799439011
+        title:
+          type: string
+          description: The title of the product
+          example: Premium T-Shirt
+        description:
+          type: string
+          description: Detailed description of the product
+          example: High-quality cotton t-shirt with custom design
+        price:
+          type: number
+          description: The price of the product
+          example: 29.99
+        img:
+          type: string
+          description: URL to the product image
+          example: https://example.com/images/product.jpg
+      required:
+        - _id
+        - title
+        - description
+        - price
+        - img
+    OrderProduct:
+      type: object
+      properties:
+        quantity:
+          type: number
+          description: Quantity of the product ordered
+          example: 2
+        _id:
+          type: string
+          description: The unique identifier of the product
+          example: 507f1f77bcf86cd799439011
+        title:
+          type: string
+          description: The title of the product
+          example: Premium T-Shirt
+        description:
+          type: string
+          description: Detailed description of the product
+          example: High-quality cotton t-shirt with custom design
+        price:
+          type: number
+          description: The price of the product
+          example: 29.99
+        img:
+          type: string
+          description: URL to the product image
+          example: https://example.com/images/product.jpg
+      required:
+        - quantity
+        - _id
+        - title
+        - description
+        - price
+        - img
+    Order:
+      type: object
+      properties:
+        _id:
+          type: string
+          description: The unique identifier of the order
+          example: 507f1f77bcf86cd799439011
+        user_id:
+          type: string
+          description: The user ID who placed the order
+          example: 507f1f77bcf86cd799439012
+        status:
+          type: string
+          description: Current status of the order
+          example: pending
+          enum:
+            - pending
+            - accepted
+            - ready
+            - cancelled
+        products:
+          description: List of products in the order
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderProduct'
+      required:
+        - _id
+        - user_id
+        - status
+        - products
+    PlaceOrderDto:
+      type: object
+      properties:
+        products:
+          type: array
+          description: List of products to order with quantities
+          example:
+            - product_id: 507f1f77bcf86cd799439011
+              quantity: 2
+            - product_id: 507f1f77bcf86cd799439012
+              quantity: 1
+          items:
+            type: object
+            properties:
+              product_id:
+                type: string
+                example: 507f1f77bcf86cd799439011
+              quantity:
+                type: number
+                example: 2
+      required:
+        - products
+    Success:
+      type: object
+      properties:
+        success:
+          type: boolean
+          description: Success status
+          example: true
+      required:
+        - success
+    FriendRequest:
+      type: object
+      properties:
+        _id:
+          type: string
+          format: objectid
+          description: ID of the friend request
+          example: 507f1f77bcf86cd799439011
+        sender_id:
+          type: string
+          description: ID of the user who sent the request
+          example: 507f1f77bcf86cd799439011
+        receiver_id:
+          type: string
+          description: ID of the user who received the request
+          example: 507f1f77bcf86cd799439011
+        message:
+          type: string
+          description: Message sent with the request
+          example: Let's be friends!
+        created_at:
+          type: string
+          format: date
+          description: Creation timestamp
+          example: '2025-03-22T16:26:25.267Z'
+      required:
+        - _id
+        - sender_id
+        - receiver_id
+        - message
+        - created_at
+    CommunityEvent:
+      type: object
+      properties:
+        _id:
+          type: string
+          description: MongoDB ObjectId
+          example: 507f1f77bcf86cd799439011
+        name:
+          type: string
+          description: Event name
+          example: Tech Meetup 2023
+        description:
+          type: string
+          description: Detailed description of the event
+          example: >-
+            Join us for an exciting tech meetup where we will discuss the latest
+            trends in AI and machine learning.
+        date:
+          format: date-time
+          type: string
+          description: Date and time of the event
+          example: '2023-12-15T18:00:00Z'
+          nullable: true
+        location:
+          type: string
+          description: Physical location of the event
+          example: Tech Hub, 123 Innovation Street
+          nullable: true
+        format:
+          type: string
+          description: Event format
+          enum:
+            - online
+            - offline
+          example: offline
+        createdAt:
+          format: date-time
+          type: string
+          description: Date when the event was created
+          example: '2023-11-01T10:00:00Z'
+        banner:
+          type: string
+          description: Banner image URL for the event
+          example: https://example.com/images/event-banner.jpg
+      required:
+        - _id
+        - name
+        - description
+        - date
+        - location
+        - format
+        - createdAt
+        - banner
+    Webinar:
+      type: object
+      properties:
+        _id:
+          type: string
+          description: The unique identifier of the webinar
+          example: 6123456789abcdef12345678
+        title:
+          type: string
+          description: The title of the webinar
+          example: Webinar Title
+        cardImage:
+          type: string
+          description: The card image of the webinar
+          example: https://example.com/card-image.jpg
+        youtubeIframe:
+          type: string
+          description: The YouTube iframe of the webinar
+          example: >-
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+            frameborder="0" allow="accelerometer; autoplay; clipboard-write;
+            encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+      required:
+        - _id
+        - title
+        - cardImage
+        - youtubeIframe
+    FaqItem:
+      type: object
+      properties:
+        question:
+          type: string
+          description: Question text
+        answer:
+          type: string
+          description: Answer text
+      required:
+        - question
+        - answer
+    Track:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Track name
+        prize_fund:
+          type: number
+          description: Prize fund for this track
+          nullable: true
+        info:
+          type: string
+          description: Information about the track
+      required:
+        - name
+        - prize_fund
+        - info
+    Submit:
+      type: object
+      properties:
+        hackathon_id:
+          type: string
+          description: Hackathon ID
+        team_id:
+          type: string
+          description: Team ID
+          nullable: true
+        user_id:
+          type: string
+          description: User ID
+        repository_url:
+          type: string
+          description: Repository URL with the project code
+        presentation_url:
+          type: string
+          description: Presentation URL
+      required:
+        - hackathon_id
+        - team_id
+        - user_id
+        - repository_url
+        - presentation_url
+    TeamMember:
+      type: object
+      properties:
+        user:
+          description: User information
+          allOf:
+            - $ref: '#/components/schemas/User'
+        role:
+          type: string
+          description: Member role in the team
+          enum:
+            - leader
+            - member
+        joined_at:
+          format: date-time
+          type: string
+          description: When the user joined the team
+      required:
+        - user
+        - role
+        - joined_at
+    TeamJoinRequest:
+      type: object
+      properties:
+        _id:
+          type: string
+          description: MongoDB ObjectId
+          example: 507f1f77bcf86cd799439011
+        user:
+          description: User who sent the request
+          allOf:
+            - $ref: '#/components/schemas/User'
+        status:
+          type: string
+          description: Status of the join request
+          enum:
+            - pending
+            - accepted
+            - rejected
+        created_at:
+          format: date-time
+          type: string
+          description: When the request was created
+        processed_at:
+          format: date-time
+          type: string
+          description: When the request was processed
+          nullable: true
+      required:
+        - _id
+        - user
+        - status
+        - created_at
+        - processed_at
+    Team:
+      type: object
+      properties:
+        _id:
+          type: string
+          description: MongoDB ObjectId
+          example: 507f1f77bcf86cd799439011
+        name:
+          type: string
+          description: Team name
+        description:
+          type: string
+          description: Team description
+          nullable: true
+        hackathon_id:
+          type: string
+          description: Hackathon ID this team belongs to
+        members:
+          description: Team members
+          type: array
+          items:
+            $ref: '#/components/schemas/TeamMember'
+        join_requests:
+          description: Join requests
+          type: array
+          items:
+            $ref: '#/components/schemas/TeamJoinRequest'
+        created_at:
+          format: date-time
+          type: string
+          description: When the team was created
+      required:
+        - _id
+        - name
+        - description
+        - hackathon_id
+        - members
+        - join_requests
+        - created_at
+    Banner:
+      type: object
+      properties:
+        title:
+          type: string
+          description: Banner title
+        subtitle:
+          type: string
+          description: Banner subtitle
+        description:
+          type: string
+          description: Banner description
+        image:
+          type: string
+          description: Banner image URL
+        button_text:
+          type: string
+          description: Banner button text
+      required:
+        - title
+        - subtitle
+        - description
+        - image
+        - button_text
+    Hackathon:
+      type: object
+      properties:
+        _id:
+          type: string
+          description: MongoDB ObjectId
+          example: 507f1f77bcf86cd799439011
+        name:
+          type: string
+          description: Hackathon name
+          example: AI Hackathon 2023
+        general_info:
+          type: string
+          description: General information about the hackathon
+        prize_fund:
+          type: number
+          description: Total prize fund
+          example: 10000
+        location_info:
+          type: string
+          description: Location information
+          nullable: true
+        format:
+          type: string
+          description: Hackathon format
+          enum:
+            - online
+            - offline
+          example: online
+        faq:
+          description: Frequently asked questions
+          example:
+            - question: What is a hackathon?
+              answer: A hackathon is...
+            - question: How do I register?
+              answer: You can register by...
+          type: array
+          items:
+            $ref: '#/components/schemas/FaqItem'
+        xp:
+          type: number
+          description: Experience points awarded for participation
+          example: 500
+        start_date:
+          format: date-time
+          type: string
+          description: Start date of the hackathon
+          example: '2023-12-01T10:00:00Z'
+        program_info:
+          type: string
+          description: Program information and schedule
+        tracks:
+          description: Hackathon tracks
+          nullable: true
+          type: array
+          items:
+            $ref: '#/components/schemas/Track'
+        organizator:
+          description: Hackathon organizer
+          allOf:
+            - $ref: '#/components/schemas/User'
+        participants:
+          description: Hackathon participants
+          type: array
+          items:
+            $ref: '#/components/schemas/User'
+        winners:
+          description: Hackathon winners
+          type: array
+          items:
+            $ref: '#/components/schemas/User'
+        submits:
+          description: Project submissions
+          type: array
+          items:
+            $ref: '#/components/schemas/Submit'
+        teams:
+          description: Teams participating in the hackathon
+          nullable: true
+          type: array
+          items:
+            $ref: '#/components/schemas/Team'
+        banner:
+          description: Banner information
+          allOf:
+            - $ref: '#/components/schemas/Banner'
+        card_image:
+          type: string
+          description: Card image URL
+      required:
+        - _id
+        - name
+        - general_info
+        - prize_fund
+        - location_info
+        - format
+        - faq
+        - xp
+        - start_date
+        - program_info
+        - tracks
+        - organizator
+        - participants
+        - winners
+        - submits
+        - teams
+        - banner
+        - card_image
+    SubmitDto:
+      type: object
+      properties:
+        repository_url:
+          type: string
+          description: Repository URL with the project code
+        presentation_url:
+          type: string
+          description: Presentation URL
+        team_id:
+          type: string
+          description: Team ID
+          nullable: true
+      required:
+        - repository_url
+        - presentation_url
+        - team_id
